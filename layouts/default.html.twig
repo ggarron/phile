@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="{{ site.language ?? 'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page.title ?? 'Untitled' }}{% if site.title is defined %} — {{ site.title }}{% endif %}</title>
+    <link rel="canonical" href="{{ site.base_url }}{{ page.url }}">
+    <link rel="stylesheet" href="{{ site.assets_url ?? site.base_url }}/css/simple.css">
+    <link rel="alternate" type="application/rss+xml"
+          title="{{ site.title ?? site.base_url }}"
+          href="{{ site.base_url }}/feed.xml">
+
+    <link rel="alternate" hreflang="{{ site.language ?? 'en' }}" href="{{ site.base_url }}{{ page.url }}">
+    {% if (site.language ?? 'en') == 'en' %}
+    <link rel="alternate" hreflang="x-default" href="{{ site.base_url }}{{ page.url }}">
+    {% endif %}
+    {% if page.hreflang_alternate is defined and page.hreflang_alternate %}
+    {% set _alt_lang = (site.language ?? 'en') == 'en' ? 'es' : 'en' %}
+    <link rel="alternate" hreflang="{{ _alt_lang }}" href="{{ page.hreflang_alternate }}">
+    {% endif %}
+
+    {% set _desc = page.description ?? page.summary ?? page.title ?? '' %}
+    {% set _ogtype = page.date is defined and page.date ? 'article' : 'website' %}
+    {% set _image = page.image ?? site.default_image ?? '' %}
+
+    <meta name="description" content="{{ _desc }}">
+    <meta name="author"      content="{{ site.author ?? site.title }}">
+
+    <meta property="og:site_name"   content="{{ site.title ?? '' }}">
+    <meta property="og:title"       content="{{ page.title ?? '' }}">
+    <meta property="og:description" content="{{ _desc }}">
+    <meta property="og:type"        content="{{ _ogtype }}">
+    <meta property="og:url"         content="{{ site.base_url }}{{ page.url }}">
+    {% if _image %}
+    <meta property="og:image"       content="{{ site.assets_url ?? site.base_url }}{{ _image }}">
+    {% endif %}
+
+    <meta name="twitter:card"        content="summary{% if _image %}_large_image{% endif %}">
+    <meta name="twitter:title"       content="{{ page.title ?? '' }}">
+    <meta name="twitter:description" content="{{ _desc }}">
+    {% if _image %}
+    <meta name="twitter:image"       content="{{ site.assets_url ?? site.base_url }}{{ _image }}">
+    {% endif %}
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      {% if page.date is defined and page.date %}
+      "@type": "BlogPosting",
+      "headline": {{ (page.title ?? '') | json_encode | raw }},
+      "description": {{ _desc | json_encode | raw }},
+      "datePublished": "{{ page.date|date('Y-m-d') }}",
+      "url": "{{ site.base_url }}{{ page.url }}",
+      {% if _image %}
+      "image": "{{ site.assets_url ?? site.base_url }}{{ _image }}",
+      {% endif %}
+      "author": {
+        "@type": "Person",
+        "name": "{{ site.author ?? site.title }}",
+        "url": "{{ site.base_url }}"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "{{ site.author ?? site.title }}",
+        "url": "{{ site.base_url }}"
+      }
+      {% else %}
+      "@type": "WebPage",
+      "name": {{ (page.title ?? '') | json_encode | raw }},
+      "description": {{ _desc | json_encode | raw }},
+      "url": "{{ site.base_url }}{{ page.url }}",
+      "author": {
+        "@type": "Person",
+        "name": "{{ site.author ?? site.title }}",
+        "url": "{{ site.base_url }}"
+      }
+      {% endif %}
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{{ site.base_url }}/">{{ site.title ?? site.base_url }}</a>
+            {% if site.has_posts %}
+            <a href="{{ site.base_url }}/posts.html">Blog</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        {{ content|raw }}
+    </main>
+    <footer>
+        <p>{{ site.title ?? '' }}</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<section class="posts-list">
+    <h1>Posts</h1>
+    {% if posts is empty %}
+        <p>No posts yet.</p>
+    {% else %}
+        <ul>
+        {% for post in posts %}
+            <li>
+                <a href="{{ post.url }}">{{ post.title }}</a>
+                {% if post.date %}
+                    &mdash; <time datetime="{{ post.date|date('Y-m-d') }}">{{ post.date|date('F j, Y') }}</time>
+                {% endif %}
+                {% if post.description %}
+                    <br><small>{{ post.description }}</small>
+                {% endif %}
+            </li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if total_pages > 1 %}
+    <nav class="pagination">
+        {% if prev_url %}<a href="{{ prev_url }}">&larr; Newer</a>{% endif %}
+        <span>Page {{ current_page }} of {{ total_pages }}</span>
+        {% if next_url %}<a href="{{ next_url }}">Older &rarr;</a>{% endif %}
+    </nav>
+    {% endif %}
+</section>

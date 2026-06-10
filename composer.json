@@ -1,0 +1,21 @@
+{
+    "name": "garron/garronpress",
+    "description": "Static publishing engine for Garron sites",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "twig/twig": "^3.0",
+        "league/commonmark": "^2.0",
+        "symfony/yaml": "^7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "GarronPress\\": "src/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    }
+}

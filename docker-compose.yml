@@ -1,0 +1,19 @@
+services:
+  builder:
+    build: .
+    volumes:
+      - ./content:/app/content
+      - ./layouts:/app/layouts
+      - ./assets:/app/assets
+      - ./output:/app/output
+      - ./config:/app/config
+    command: ["build"]
+
+  server:
+    image: nginx:alpine
+    volumes:
+      - ./output:/usr/share/nginx/html:ro
+    ports:
+      - "8080:80"
+    profiles:
+      - preview

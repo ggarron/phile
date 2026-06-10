@@ -1,0 +1,40 @@
+sites:
+  my_site_en:
+    title: My Site — English
+    description: My personal site in English
+    source: content/my-site/en
+    output: output/my-site/en
+    base_url: https://www.example.com/en
+    assets_source: assets
+    assets_url: https://www.example.com
+    assets_output: output/my-site
+    language: en
+    layout: default
+    posts_per_page: 10
+
+  my_site_es:
+    title: My Site — Español
+    description: Mi sitio personal en español
+    source: content/my-site/es
+    output: output/my-site/es
+    base_url: https://www.example.com/es
+    assets_source: assets
+    assets_url: https://www.example.com
+    assets_output: output/my-site
+    language: es
+    layout: default
+    posts_per_page: 10
+
+  my_blog:
+    title: my.blog
+    description: My blog
+    source: content/my-blog
+    output: output/my-blog
+    base_url: https://my.blog
+    assets_source: assets
+    assets_output: output/my-blog
+    assets_url: https://my.blog
+    language: en
+    layout: default
+    posts_per_page: 20
+    posts_homepage: true

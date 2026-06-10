@@ -1,0 +1,6 @@
+vendor/
+output/
+drafts/
+.env
+tmp/
+config/sites.yaml
